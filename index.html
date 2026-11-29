@@ -13,7 +13,7 @@
   /* Add-to-calendar button and menu */
   .event-action{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
   .cal-wrap{position:relative}
-  .cal-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;z-index:20;
+  .cal-menu{position:absolute;right:30;top:calc(100% + 8px);min-width:220px;z-index:10;
     background:#fff;color:#1f1f1f;border-radius:10px;padding:6px;
     box-shadow:0 10px 30px rgba(0,0,0,.28)}
   .cal-menu[hidden]{display:none}
@@ -120,20 +120,23 @@
         </div>
         <div class="event-info">
           <h3>Bay Area Persian Choir Concert</h3>
-          <p class="event-meta"><time datetime="2027-02-28">Sunday, February 28, 2027</time></p>
-          <p class="event-venue">Mountain View Center for the Performing Arts<br>500 Castro St, Mountain View, CA 94041</p>
-        </div>
-        <div class="event-action" style="text-align:center; align-items: center;">
-          <a class="btn btn-gold" href="http://tickets.mvcpa.com/BAPCSH" target="_blank" rel="noopener">Buy tickets</a>
-          <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Mountain+View+Center+for+the+Performing+Arts%2C+500+Castro+St%2C+Mountain+View%2C+CA+94041" target="_blank" rel="noopener">Get directions</a>
+          <p class="event-meta">
           <div class="cal-wrap">
-            <button type="button" class="btn btn-gold" id="cal-btn" aria-haspopup="true" aria-expanded="false" aria-controls="cal-menu">Add Calendar</button>
+            <time datetime="2027-02-28">Sunday, February 28, 2027</time>
+            <button type="button" class="btn btn-gold" id="cal-btn" aria-haspopup="true" aria-expanded="false" aria-controls="cal-menu" >Add Calendar</button>
             <div class="cal-menu" id="cal-menu" role="menu" hidden>
               <a role="menuitem" id="cal-google" href="#" target="_blank" rel="noopener">Google Calendar</a>
               <a role="menuitem" id="cal-outlook" href="#" target="_blank" rel="noopener">Outlook.com</a>
               <a role="menuitem" id="cal-ics" href="event.ics">Apple Calendar / other (.ics)</a>
             </div>
           </div>
+          </p>
+          <p class="event-venue">Mountain View Center for the Performing Arts<br>500 Castro St, Mountain View, CA 94041</p>
+        </div>
+        <div class="event-action" style="text-align:center; align-items: center;">
+          <a class="btn btn-gold" href="http://tickets.mvcpa.com/BAPCSH" target="_blank" rel="noopener">Buy tickets</a>
+          <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Mountain+View+Center+for+the+Performing+Arts%2C+500+Castro+St%2C+Mountain+View%2C+CA+94041" target="_blank" rel="noopener">Get directions</a>
+
         </div>
       </article>
       <!--
