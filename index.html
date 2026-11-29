@@ -19,7 +19,21 @@
   .cal-menu[hidden]{display:none}
   .cal-menu a{display:block;padding:10px 14px;border-radius:8px;color:#1f1f1f;text-decoration:none;font-size:.95rem}
   .cal-menu a:hover,.cal-menu a:focus-visible{background:#f1ece2;outline:none}
+  /* Concert flyer preview and full-size viewer */
+  .flyer-block{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:36px}
+  .flyer-thumb{padding:0;border:0;background:none;cursor:zoom-in;width:260px;max-width:100%;border-radius:10px;overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);line-height:0}
+  .flyer-thumb img{width:100%;height:auto;display:block}
+  .flyer-thumb:focus-visible{outline:3px solid #d8b56a;outline-offset:3px}
+  .flyer-text h3{margin:0 0 8px}
+  .flyer-text p{margin:0 0 16px}
+  #flyer-dialog{border:0;padding:0;background:transparent;max-width:min(92vw,760px);max-height:92vh;overflow:visible}
+  #flyer-dialog::backdrop{background:rgba(0,0,0,.8)}
+  #flyer-dialog img{display:block;max-width:100%;max-height:92vh;width:auto;height:auto;margin:0 auto;border-radius:8px}
+  .flyer-close{position:absolute;top:-14px;right:-14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;
+    background:#fff;color:#1f1f1f;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
   @media (max-width:640px){
+    .flyer-close{top:6px;right:6px}
     .event-action{width:100%}
     .cal-menu{left:0;right:auto}
   }
@@ -108,12 +122,12 @@
           <h3>Bay Area Persian Choir Concert</h3>
           <p class="event-meta"><time datetime="2027-02-28">Sunday, February 28, 2027</time></p>
           <p class="event-venue">Mountain View Center for the Performing Arts<br>500 Castro St, Mountain View, CA 94041</p>
-          <p class="event-ticket">Tickets information cooming soon</p>
         </div>
         <div class="event-action">
+          <a class="btn btn-gold" href="http://tickets.mvcpa.com/BAPCSH" target="_blank" rel="noopener">Buy tickets</a>
           <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Mountain+View+Center+for+the+Performing+Arts%2C+500+Castro+St%2C+Mountain+View%2C+CA+94041" target="_blank" rel="noopener">Get directions</a>
           <div class="cal-wrap">
-            <button type="button" class="btn btn-gold" id="cal-btn" aria-haspopup="true" aria-expanded="false" aria-controls="cal-menu">Add to calendar</button>
+            <button type="button" class="btn btn-gold" id="cal-btn" aria-haspopup="true" aria-expanded="false" aria-controls="cal-menu">Add Calendar</button>
             <div class="cal-menu" id="cal-menu" role="menu" hidden>
               <a role="menuitem" id="cal-google" href="#" target="_blank" rel="noopener">Google Calendar</a>
               <a role="menuitem" id="cal-outlook" href="#" target="_blank" rel="noopener">Outlook.com</a>
@@ -122,6 +136,24 @@
           </div>
         </div>
       </article>
+      <!--
+
+      <div class="flyer-block" >
+        <button type="button" class="flyer-thumb" id="flyer-open" aria-haspopup="dialog" aria-label="View the concert flyer full size">
+          <img src="assets/images/flyer.JPEG" alt="Concert flyer for Bay Area Persian Choir, Secret of the Heart. Sunday, February 28, 2027, 7:00 to 9:00 PM, Mountain View Center for Performing Arts, 500 Castro St, Mountain View, CA 94041." width="995" height="1200" loading="lazy">
+        </button>
+        <div class="flyer-text">
+          <h3>Concert flyer</h3>
+          <p>Secret of the Heart &mdash; Sunday, February 28, 2027, 7:00 to 9:00 PM.</p>
+          <a class="btn btn-ghost" href="assets/images/flyer.JPEG" target="_blank" rel="noopener">Open full size</a>
+        </div>
+      </div>
+
+      <dialog id="flyer-dialog" aria-label="Concert flyer">
+        <button type="button" class="flyer-close" id="flyer-close" aria-label="Close flyer">&times;</button>
+        <img src="assets/images/flyer.JPEG" alt="Concert flyer for Bay Area Persian Choir, Secret of the Heart. Sunday, February 28, 2027, 7:00 to 9:00 PM, Mountain View Center for Performing Arts, 500 Castro St, Mountain View, CA 94041." loading="lazy">
+      </dialog>
+    -->
     </div>
   </section>
 
@@ -260,6 +292,17 @@ document.getElementById('year').textContent=new Date().getFullYear();
   menu.addEventListener('click',function(e){ if(e.target.tagName==='A') closeMenu(); });
   document.addEventListener('click',function(e){ if(!menu.hidden && !menu.contains(e.target)) closeMenu(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !menu.hidden){closeMenu();btn.focus();} });
+})();
+/* ---- Flyer viewer ---- */
+(function(){
+  var openBtn=document.getElementById('flyer-open'), dlg=document.getElementById('flyer-dialog'), closeBtn=document.getElementById('flyer-close');
+  if(!openBtn||!dlg) return;
+  openBtn.addEventListener('click',function(){
+    if(typeof dlg.showModal==='function'){ dlg.showModal(); }
+    else { window.open('assets/images/flyer.JPEG','_blank','noopener'); }
+  });
+  closeBtn.addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
 })();
 window.addEventListener('scroll',function(){
   document.querySelector('.site-header').classList.toggle('scrolled',window.scrollY>40);
